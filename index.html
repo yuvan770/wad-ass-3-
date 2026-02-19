@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Website Layout (3 Rows)</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .page {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 20% 10% 1fr;
+    }
+
+    .row1 {
+      display: grid;
+      grid-template-columns: 25% 1fr;
+      border-bottom: 2px solid #000;
+    }
+
+    .logo, .site-header {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-right: 2px solid #000;
+    }
+
+    .site-header {
+      border-right: none;
+    }
+
+    .logo img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 2px solid #000;
+    }
+
+    .nav-cell {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-right: 2px solid #000;
+    }
+
+    .nav-cell:last-child {
+      border-right: none;
+    }
+
+    .row3 {
+      display: grid;
+      grid-template-columns: 25% 1fr;
+      height: 100%;
+    }
+
+    .services {
+      padding: 10px;
+      border-right: 2px solid #000;
+    }
+
+    .content {
+      padding: 10px;
+    }
+
+    a {
+      color: #0000EE;
+      text-decoration: underline;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #000;
+    }
+  </style>
+  <script type="text/javascript">
+    function loadContent(html) {
+      var frame = document.getElementById("contentFrame");
+      frame.srcdoc = html;
+    }
+
+    function loadHome() {
+      loadContent("<h2>Home</h2><p>Welcome to our shopping website home page.</p>");
+    }
+
+    function loadLogin() {
+      loadContent("<h2>Login</h2><p>Please enter your username and password to log in.</p>");
+    }
+
+    function loadRegistration() {
+      loadContent("<h2>Registration</h2><p>Fill in the registration form to create a new account.</p>");
+    }
+
+    function loadCatalogue() {
+      loadContent("<h2>Catalogue</h2><p>Browse our product catalogue here.</p>");
+    }
+
+    function loadCart() {
+      loadContent("<h2>Cart</h2><p>These are the items currently in your shopping cart.</p>");
+    }
+
+    function loadContact() {
+      loadContent("<h2>Contact Us</h2><p>Contact us at support@example.com for any queries.</p>");
+    }
+
+    function loadService1() {
+      loadContent("<h2>Order Tracking</h2><p>Track the status of your orders here.</p>");
+    }
+
+    function loadService2() {
+      loadContent("<h2>Customer Support</h2><p>Get help from our customer support team.</p>");
+    }
+
+    function loadService3() {
+      loadContent("<h2>Returns and Refunds</h2><p>Learn about our return and refund policies.</p>");
+    }
+
+    function init() {
+      loadContent(
+        "<h2>Website Description</h2>" +
+        "<p>This webpage is divided into 3 rows using CSS.</p>" +
+        "<ul>" +
+        "<li><b>Row 1</b>: Logo (left) and Website Header (right)</li>" +
+        "<li><b>Row 2</b>: Navigation menu (5 columns)</li>" +
+        "<li><b>Row 3</b>: Services links (left) and Content frame (right)</li>" +
+        "</ul>" +
+        "<p>Click any link in Row 2 or Row 3 to load the corresponding page into this frame.</p>"
+      );
+    }
+  </script>
+</head>
+<body onload="init()">
+
+  <div class="page">
+    <!-- Row 1 -->
+    <div class="row1">
+      <div class="logo">
+        <img src="https://via.placeholder.com/160x80" width="160" height="80" alt="Website Logo">
+      </div>
+      <div class="site-header">
+        <h1>My Shopping Website</h1>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row2">
+      <div class="nav-cell"><a href="#" onclick="loadHome(); return false;">Home</a></div>
+      <div class="nav-cell"><a href="#" onclick="loadLogin(); return false;">Login</a></div>
+      <div class="nav-cell"><a href="#" onclick="loadRegistration(); return false;">Registration</a></div>
+      <div class="nav-cell"><a href="#" onclick="loadCatalogue(); return false;">Catalogue</a></div>
+      <div class="nav-cell">
+        <a href="#" onclick="loadCart(); return false;">Cart</a> |
+        <a href="#" onclick="loadContact(); return false;">Contact Us</a>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row3">
+      <div class="services">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#" onclick="loadService1(); return false;">Order Tracking</a></li>
+          <li><a href="#" onclick="loadService2(); return false;">Customer Support</a></li>
+          <li><a href="#" onclick="loadService3(); return false;">Return &amp; Refunds</a></li>
+        </ul>
+      </div>
+      <div class="content">
+        <iframe id="contentFrame" name="contentFrame" title="Bottom-right content frame"></iframe>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
